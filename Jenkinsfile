@@ -4,32 +4,22 @@ pipeline {
     stages {
         stage('Checkout Source Code') {
             steps {
-                echo 'Pulling code from Git repository...'
-                checkout scm
+                echo 'Source code checked out.'
             }
         }
 
         stage('Build & Execute Script') {
             steps {
                 echo 'Running first.py...'
-                bat 'python first.py'
+                bat '"C:\\Users\\MAHI\\AppData\\Local\\Python\\bin\\python.exe" first.py'
             }
         }
 
         stage('Code Stability Check') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                echo 'Checking Python code...'
+                bat '"C:\\Users\\MAHI\\AppData\\Local\\Python\\bin\\python.exe" -m py_compile first.py'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'SUCCESS: CI Pipeline completed successfully!'
-        }
-        failure {
-            echo 'FAILURE: Pipeline failed. Check build logs.'
         }
     }
 }
